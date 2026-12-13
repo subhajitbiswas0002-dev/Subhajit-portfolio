@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhajit Biswas — Web &amp; AI-Assisted Developer</title>
+    <meta name="description" content="Pure white studio 3D developer portfolio by Subhajit Biswas showcasing BooyahX Arena and Aurelia Estates.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Three.js r128 CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. PURE WHITE STUDIO DESIGN TOKENS (APPLE PRO / STRIPE / VERCEL LIGHT)
+           ========================================================================== */
+        :root {
+            --bg: #FFFFFF;
+            --surface: #F8FAFC;
+            --surface-2: #F1F5F9;
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --ink: #09090B;
+            --slate: #475569;
+            --muted: #64748B;
+            --cobalt: #2563EB;
+            --cyan: #06B6D4;
+            --indigo: #4F46E5;
+            --green: #10B981;
+            --wa: #16A34A;
+            --wa-dark: #15803D;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+            --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 12px rgba(9, 9, 11, 0.04);
+            --shadow-md: 0 4px 16px rgba(9, 9, 11, 0.05), 0 16px 40px rgba(37, 99, 235, 0.06);
+            --shadow-lg: 0 12px 32px rgba(9, 9, 11, 0.08), 0 28px 64px rgba(37, 99, 235, 0.08);
+            --max-w: 1240px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            line-height: 1.55;
+            background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        a, button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            outline: none;
+        }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--cobalt);
+            outline-offset: 2px;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+        /* ==========================================================================
+           2. FLOATING FROSTED GLASS NAVBAR + SLIDING JET-BLACK ACTIVE PILL
+           ========================================================================== */
+        .nav-shell {
+            position: fixed;
+            top: 16px;
+            left: 0; right: 0;
+            z-index: 120;
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
+            pointer-events: none;
+        }
+        .navbar {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 10px 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.94rem;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+        }
+        .brand:active { transform: scale(0.94); opacity: 0.78; }
+        .brand-mark {
+            width: 28px; height: 28px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+        .nav-track {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+        .nav-slider {
+            position: absolute;
+            top: 3px; left: 0;
+            height: calc(100% - 6px);
+            background: var(--ink);
+            border-radius: 999px;
+            box-shadow: 0 2px 10px rgba(9, 9, 11, 0.18);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .nav-link {
+            position: relative;
+            z-index: 1;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--slate);
+            user-select: none;
+            -webkit-user-select: none;
+            transition: color 0.25s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-link:not(.active):hover { color: var(--ink); }
+        .nav-link:active {
+            transform: scale(0.92);
+            background-color: rgba(9, 9, 11, 0.06);
+        }
+        .nav-link.active { color: #FFFFFF; }
+        .nav-link.active:active { background-color: transparent; }
+
+        .btn-hire {
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-hire:hover { background: var(--cobalt); transform: translateY(-1px); }
+        .btn-hire:active { transform: scale(0.94); }
+
+        @media (max-width: 780px) {
+            .nav-shell { top: 10px; padding: 0 10px; }
+            .navbar {
+                flex-wrap: wrap;
+                border-radius: 22px;
+                padding: 8px 10px;
+                gap: 8px;
+            }
+            .brand { font-size: 0.88rem; }
+            .btn-hire { padding: 8px 12px; font-size: 0.74rem; }
+            .nav-track {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+                justify-content: space-between;
+            }
+            .nav-track::-webkit-scrollbar { display: none; }
+            .nav-link { padding: 6px 10px; font-size: 0.76rem; }
+        }
+
+        /* ==========================================================================
+           3. 3D STUDIO STAGE + SCROLL-CHOREOGRAPHED FLOATING CHIPS
+           ========================================================================== */
+        .stage-fixed {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #three-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .portrait-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1400px;
+        }
+        .portrait-rig {
+            position: relative;
+            width: min(36vw, 420px);
+            height: min(68vh, 560px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, opacity;
+            transform-style: preserve-3d;
+        }
+        .portrait-aura {
+            position: absolute;
+            width: 84%;
+            height: 72%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.08) 45%, transparent 72%);
+            filter: blur(22px);
+            transform: translateZ(-40px);
+        }
+        /* Floating Glass UI Chips around 3D Core */
+        .float-chip {
+            position: absolute;
+            z-index: 3;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: opacity 0.35s ease;
+        }
+        .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt); }
+        .chip-1 { top: 18%; left: -12%; transform: translateZ(35px); }
+        .chip-2 { top: 52%; right: -10%; transform: translateZ(45px); }
+        .chip-3 { bottom: 14%; left: -4%; transform: translateZ(30px); }
+
+        @media (max-width: 920px) {
+            .portrait-rig {
+                width: min(64vw, 300px);
+                height: min(44vh, 360px);
+            }
+            .float-chip { display: none; }
+        }
+
+        /* ==========================================================================
+           4. CONTENT SECTIONS & EDITORIAL TYPOGRAPHY
+           ========================================================================== */
+        main { position: relative; z-index: 10; }
+        .sec {
+            min-height: 100vh;
+            width: 100%;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 132px 32px 84px;
+            display: flex;
+            align-items: center;
+        }
+        .col-left { width: 100%; max-width: 560px; }
+        .col-right { width: 100%; max-width: 560px; margin-left: auto; }
+        .col-full { width: 100%; }
+
+        @media (max-width: 920px) {
+            .sec { min-height: auto; padding: 120px 18px 64px; }
+            .col-left, .col-right { max-width: 100%; margin-left: 0; }
+            #home { padding-top: 144px; min-height: 92vh; align-items: flex-end; }
+            .hero-card-mobile {
+                background: rgba(255, 255, 255, 0.84);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                padding: 22px;
+                border-radius: 22px;
+                border: 1px solid var(--border);
+                box-shadow: var(--shadow-md);
+            }
+        }
+
+        /* Status Pill */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+        .pulse-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+            animation: pulseGreen 2s infinite;
+        }
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cobalt);
+            margin-bottom: 14px;
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.85rem, 6vw, 4.9rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 0.98;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+        .hero-title .grad {
+            background: linear-gradient(135deg, var(--cobalt) 0%, var(--indigo) 55%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sec-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.15rem, 4.2vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.04;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+        .lead {
+            font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+            color: var(--slate);
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        /* Buttons */
+        .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: background 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary:hover { background: var(--cobalt); transform: translateY(-2px); }
+        .btn-primary:active { transform: scale(0.96); }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); transform: translateY(-2px); }
+        .btn-outline:active { transform: scale(0.96); }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border-radius: 999px;
+            background: var(--wa);
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: background 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-whatsapp:hover { background: var(--wa-dark); transform: translateY(-2px); }
+        .btn-whatsapp:active { transform: scale(0.96); }
+
+        .form-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .form-actions { grid-template-columns: 1fr; }
+        }
+
+        /* About Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 8px;
+        }
+        @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
+        .metric-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        .metric-num {
+            display: block;
+            font-family: var(--font-display);
+            font-variant-numeric: tabular-nums;
+            font-size: 1.95rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .metric-label { font-size: 0.78rem; font-weight: 600; color: var(--slate); }
+
+        /* Work Section — Two Flagship Editorial Cards */
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 28px;
+        }
+        @media (min-width: 900px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+        .project-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--cobalt);
+            box-shadow: var(--shadow-lg);
+        }
+        .mockup-stage {
+            height: 230px;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .project-index {
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--cobalt);
+            text-transform: uppercase;
+        }
+        .project-title {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+        .project-desc { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+        .tech-pill {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--slate);
+        }
+        .btn-launch {
+            margin-top: auto;
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease, transform 0.16s ease;
+        }
+        .project-card:hover .btn-launch { background: var(--cobalt); }
+        .btn-launch:active { transform: scale(0.97); }
+
+        /* Skills 2x2 Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        @media (min-width: 640px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+        .bento-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cobalt);
+            box-shadow: var(--shadow-md);
+        }
+        .bento-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.08));
+            border: 1px solid rgba(37, 99, 235, 0.18);
+            color: var(--cobalt);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+        .bento-card:hover .bento-icon {
+            background: var(--cobalt);
+            color: #FFFFFF;
+            transform: scale(1.05);
+        }
+        .bento-icon svg { width: 20px; height: 20px; display: block; }
+        .bento-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .bento-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.55; }
+
+        /* Contact Card */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+        }
+        .input-field {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--ink);
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .input-field:focus { outline: none; border-color: var(--cobalt); background: #FFFFFF; }
+        .link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink);
+            transition: border-color 0.2s, color 0.2s, transform 0.16s ease;
+        }
+        .link-pill:hover { border-color: var(--cobalt); color: var(--cobalt); }
+        .link-pill.wa-pill:hover { border-color: var(--wa); color: var(--wa); }
+        .link-pill:active { transform: scale(0.96); }
+        .footer-note {
+            margin-top: 26px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--ink);
+            color: #FFFFFF;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 600;
+            box-shadow: var(--shadow-lg);
+            white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ==========================================================================
+           5. FULL-SCREEN ISOLATED LIVE WEBSITE STUDIO MODAL
+           ========================================================================== */
+        .studio-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #09090B;
+            display: none;
+            flex-direction: column;
+        }
+        .studio-overlay.open { display: flex; }
+        .studio-bar {
+            padding: 10px 14px;
+            background: rgba(17, 17, 20, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .studio-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+        }
+        .studio-url {
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #E2E8F0;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 65%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .site-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px;
+            border-radius: 12px;
+            width: 100%;
+        }
+        .sw-btn {
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #94A3B8;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+        .sw-btn.active {
+            background: var(--cobalt);
+            color: #FFFFFF;
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+        }
+        .sw-btn:active { transform: scale(0.96); }
+        .studio-controls { display: flex; align-items: center; gap: 8px; }
+        .vp-group {
+            display: none;
+            padding: 3px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 3px;
+        }
+        .vp-btn {
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #94A3B8;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .vp-btn.active { background: #FFFFFF; color: #09090B; }
+        .btn-close-studio {
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #F8FAFC;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+        }
+        .btn-close-studio:hover {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(239, 68, 68, 0.55);
+            color: #FCA5A5;
+        }
+        .btn-close-studio:active {
+            transform: scale(0.94);
+            background: rgba(239, 68, 68, 0.28);
+            border-color: rgba(239, 68, 68, 0.7);
+            color: #FFFFFF;
+        }
+
+        @media (min-width: 760px) {
+            .studio-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 18px;
+                min-height: 58px;
+            }
+            .studio-top { display: contents; }
+            .studio-url { order: 1; max-width: none; }
+            .site-switch { order: 2; width: auto; display: flex; }
+            .studio-controls { order: 3; }
+            .vp-group { display: flex; }
+        }
+
+        .studio-stage {
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050507;
+            transition: padding 0.25s ease;
+        }
+        .studio-stage.mobile-vp { padding: 18px; }
+        #studio-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+            transition: width 0.3s ease, border-radius 0.3s ease;
+        }
+        .studio-stage.mobile-vp #studio-iframe {
+            width: 390px;
+            max-width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            border: 7px solid #27272A;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== 3D STUDIO STAGE ==================== -->
+    <div class="stage-fixed" aria-hidden="true">
+        <canvas id="three-bg"></canvas>
+        <div class="portrait-stage">
+            <div class="portrait-rig" id="portraitRig">
+                <div class="portrait-aura"></div>
+                <div class="float-chip chip-1" id="chip1"><span class="chip-dot"></span> Full-Stack AI</div>
+                <div class="float-chip chip-2" id="chip2"><span class="chip-dot" style="background:var(--cyan);"></span> 60FPS UI</div>
+                <div class="float-chip chip-3" id="chip3"><span class="chip-dot" style="background:var(--indigo);"></span> Mobile-First</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING FROSTED GLASS NAVBAR ==================== -->
+    <header class="nav-shell">
+        <div class="navbar">
+            <a href="#home" class="brand">
+                <span class="brand-mark">SB</span>
+                <span>Subhajit Biswas</span>
+            </a>
+            <nav class="nav-track" id="nav-track" aria-label="Primary Navigation">
+                <span class="nav-slider" id="nav-slider"></span>
+                <a href="#home" class="nav-link active" data-sec="home">Home</a>
+                <a href="#about" class="nav-link" data-sec="about">About</a>
+                <a href="#work" class="nav-link" data-sec="work">Work</a>
+                <a href="#skills" class="nav-link" data-sec="skills">Skills</a>
+                <a href="#contact" class="nav-link" data-sec="contact">Contact</a>
+            </nav>
+            <a href="#contact" class="btn-hire">
+                <span>Hire / Connect</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section id="home" class="sec">
+            <div class="col-left hero-card-mobile reveal in">
+                <div class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>Available for Projects &amp; Mentorship · India</span>
+                </div>
+                <h1 class="hero-title">Building web products that <span class="grad">feel alive.</span></h1>
+                <p class="lead">
+                    I'm Subhajit Biswas — a Class 11 developer crafting fast, interactive websites and AI-assisted web apps designed to impress on the very first look.
+                </p>
+                <div class="cta-row">
+                    <a href="#work" class="btn-primary">
+                        <span>Explore Live Work</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </a>
+                    <a href="#contact" class="btn-outline">Let's Talk</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ABOUT SECTION (RIGHT COLUMN) ==================== -->
+        <section id="about" class="sec">
+            <div class="col-right reveal">
+                <span class="eyebrow">01 / ABOUT</span>
+                <h2 class="sec-title">Clean code. Sharp design. Real interactivity.</h2>
+                <p class="lead">
+                    I turn concepts into production-ready, mobile-first websites using HTML, CSS, JavaScript, and modern AI workflows — focusing on crisp visual hierarchy, smooth 60fps motion, and real-world functionality.
+                </p>
+                <div class="metrics-grid" id="metrics-row">
+                    <div class="metric-card">
+                        <span class="metric-num" data-target="2" data-pad="true" data-suffix="">02</span>
+                        <span class="metric-label">Flagship Live Apps</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-num" data-target="60" data-pad="false" data-suffix="fps">60fps</span>
+                        <span class="metric-label">Smooth Motion</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-num" data-target="100" data-pad="false" data-suffix="%">100%</span>
+                        <span class="metric-label">Mobile-First UI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. WORK SECTION (FULL STAGE) ==================== -->
+        <section id="work" class="sec">
+            <div class="col-full reveal">
+                <span class="eyebrow">02 / SELECTED WORK</span>
+                <h2 class="sec-title">Two flagship live websites.</h2>
+                <p class="lead" style="max-width:580px;margin-bottom:8px;">
+                    Click either project to launch the full interactive web application inside an isolated live browser studio with Desktop &amp; Mobile viewports.
+                </p>
+
+                <div class="work-grid">
+                    <!-- 01 · BOOYAHX ARENA -->
+                    <article class="project-card">
+                        <div class="mockup-stage" style="background:linear-gradient(135deg,#070A11 0%,#11192C 100%);">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span style="font-family:var(--font-display);font-size:0.74rem;font-weight:700;color:#A3FF12;letter-spacing:0.08em;">BOOYAHX.IN</span>
+                                <span style="font-size:0.68rem;padding:4px 9px;border-radius:999px;background:rgba(163,255,18,0.14);color:#A3FF12;font-weight:700;">₹2,50,000 PRIZE POOL</span>
+                            </div>
+                            <svg viewBox="0 0 420 140" width="100%" height="140" aria-hidden="true">
+                                <rect x="0" y="6" width="240" height="54" rx="10" fill="#0F172A" stroke="#A3FF12" stroke-opacity="0.35"/>
+                                <rect x="14" y="20" width="110" height="8" rx="4" fill="#A3FF12"/>
+                                <rect x="14" y="36" width="180" height="6" rx="3" fill="#94A3B8" fill-opacity="0.5"/>
+                                <rect x="254" y="6" width="166" height="54" rx="10" fill="#0F172A" stroke="#06B6D4" stroke-opacity="0.4"/>
+                                <rect x="268" y="20" width="84" height="8" rx="4" fill="#06B6D4"/>
+                                <rect x="268" y="36" width="120" height="6" rx="3" fill="#94A3B8" fill-opacity="0.5"/>
+                                <rect x="0" y="74" width="132" height="58" rx="10" fill="#1E293B"/>
+                                <rect x="144" y="74" width="132" height="58" rx="10" fill="#1E293B"/>
+                                <rect x="288" y="74" width="132" height="58" rx="10" fill="#1E293B"/>
+                                <rect x="14" y="90" width="70" height="7" rx="3" fill="#F8FAFC"/>
+                                <rect x="158" y="90" width="76" height="7" rx="3" fill="#A3FF12"/>
+                                <rect x="302" y="90" width="66" height="7" rx="3" fill="#06B6D4"/>
+                            </svg>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-index">01 · Esports Tournament Platform</span>
+                            <h3 class="project-title">BooyahX Arena</h3>
+                            <p class="project-desc">
+                                Free Fire MAX &amp; BGMI tournament portal with live countdown, Room ID &amp; Password Vault, sortable Booyah/WWCD Points Table, 4v4 Knockout Bracket, and instant QR Squad Pass.
+                            </p>
+                            <div class="pill-row">
+                                <span class="tech-pill">Free Fire MAX &amp; BGMI</span>
+                                <span class="tech-pill">Live Match Simulator</span>
+                                <span class="tech-pill">SVG QR Pass</span>
+                            </div>
+                            <button type="button" class="btn-launch" data-launch="booyah">
+                                <span>Launch Full Live Website</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 02 · AURELIA ESTATES -->
+                    <article class="project-card">
+                        <div class="mockup-stage" style="background:linear-gradient(135deg,#141311 0%,#26221B 100%);">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span style="font-family:var(--font-display);font-size:0.74rem;font-weight:700;color:#D4AF37;letter-spacing:0.08em;">AURELIAESTATES.IN</span>
+                                <span style="font-size:0.68rem;padding:4px 9px;border-radius:999px;background:rgba(212,175,55,0.16);color:#F3DFC1;font-weight:700;">LUXURY REAL ESTATE</span>
+                            </div>
+                            <svg viewBox="0 0 420 140" width="100%" height="140" aria-hidden="true">
+                                <rect x="0" y="6" width="260" height="126" rx="10" fill="#1F1D1A" stroke="#D4AF37" stroke-opacity="0.4"/>
+                                <rect x="16" y="22" width="120" height="9" rx="4" fill="#D4AF37"/>
+                                <rect x="16" y="40" width="210" height="6" rx="3" fill="#F8FAFC" fill-opacity="0.5"/>
+                                <rect x="16" y="62" width="105" height="52" rx="6" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.3"/>
+                                <rect x="132" y="62" width="112" height="52" rx="6" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.3"/>
+                                <rect x="276" y="6" width="144" height="126" rx="10" fill="#1F1D1A" stroke="#D4AF37" stroke-opacity="0.35"/>
+                                <circle cx="348" cy="69" r="36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+                                <circle cx="348" cy="69" r="36" fill="none" stroke="#D4AF37" stroke-width="10" stroke-dasharray="155 226" transform="rotate(-90 348 69)"/>
+                            </svg>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-index">02 · Luxury Real Estate Portal</span>
+                            <h3 class="project-title">Aurelia Estates</h3>
+                            <p class="project-desc">
+                                Indian architectural showcase with smart City/BHK/Budget filters, Interior/Exterior/SVG Blueprint Floor Plan viewer, live ₹ INR Home Loan EMI Donut Chart, and VIP Viewing Pass.
+                            </p>
+                            <div class="pill-row">
+                                <span class="tech-pill">SVG Blueprints</span>
+                                <span class="tech-pill">₹ INR EMI Calculator</span>
+                                <span class="tech-pill">VIP Scheduler</span>
+                            </div>
+                            <button type="button" class="btn-launch" data-launch="aurelia">
+                                <span>Launch Full Live Website</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. SKILLS & CAPABILITIES (LEFT COLUMN) ==================== -->
+        <section id="skills" class="sec">
+            <div class="col-left reveal">
+                <span class="eyebrow">03 / CAPABILITIES</span>
+                <h2 class="sec-title">What I build for modern teams.</h2>
+                <div class="bento-grid">
+                    <div class="bento-card">
+                        <div class="bento-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Frontend &amp; Interactive UI</h3>
+                        <p>Clean semantic HTML, modern CSS architecture, and fluid JavaScript animations engineered for 60fps.</p>
+                    </div>
+                    <div class="bento-card">
+                        <div class="bento-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                <rect x="9" y="9" width="6" height="6"></rect>
+                                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                            </svg>
+                        </div>
+                        <h3>AI-Assisted Web Development</h3>
+                        <p>Combining rapid AI prototyping with hand-tuned debugging to ship polished web products faster.</p>
+                    </div>
+                    <div class="bento-card">
+                        <div class="bento-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Responsive Mobile-First Design</h3>
+                        <p>Layouts that adapt cleanly across smartphones, tablets, and wide desktop screens with zero overflow.</p>
+                    </div>
+                    <div class="bento-card">
+                        <div class="bento-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Real-World Web Apps &amp; Tools</h3>
+                        <p>Interactive calculators, tournament brackets, live filters, and digital pass generators that actually work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CONTACT SECTION (LEFT COLUMN) ==================== -->
+        <section id="contact" class="sec">
+            <div class="col-left reveal">
+                <span class="eyebrow">04 / CONTACT</span>
+                <h2 class="sec-title">Let's build something worth a second look.</h2>
+                <p class="lead">
+                    Open for mentorship, freelance web projects, and student collaborations. Send a quick message via Email or WhatsApp below.
+                </p>
+
+                <div class="contact-card">
+                    <form id="contact-form" style="display:flex;flex-direction:column;gap:12px;" novalidate>
+                        <input id="c-name" name="name" type="text" class="input-field" placeholder="Your name" required>
+                        <input id="c-email" name="email" type="email" class="input-field" placeholder="Your email" required>
+                        <textarea id="c-msg" name="message" rows="3" class="input-field" placeholder="Tell me about your project or mentorship..." required></textarea>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                <span>Send via Email</span>
+                            </button>
+                            <button type="button" id="btn-send-wa" class="btn-whatsapp">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+                        <button type="button" id="copy-email" class="link-pill" data-email="subhajitbiswas0002@gmail.com">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>subhajitbiswas0002@gmail.com</span>
+                        </button>
+                        <a href="https://wa.me/917679753071?text=Hi%20Subhajit%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="link-pill wa-pill">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>WhatsApp · +91 76797 53071</span>
+                        </a>
+                        <!-- EDIT YOUR GITHUB LINK HERE -->
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            <span>GitHub Profile</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-note">© 2026 SUBHAJIT BISWAS · BUILT WITH PURE CODE</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FULL-SCREEN ISOLATED LIVE WEBSITE STUDIO ==================== -->
+    <div id="studio-overlay" class="studio-overlay" role="dialog" aria-modal="true" aria-label="Live Website Studio">
+        <div class="studio-bar">
+            <div class="studio-top">
+                <span class="studio-url">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span id="studio-url-text">https://booyahx.in</span>
+                </span>
+                <div class="studio-controls">
+                    <div class="vp-group">
+                        <button type="button" class="vp-btn active" data-vp="desktop">Desktop</button>
+                        <button type="button" class="vp-btn" data-vp="mobile">Mobile (390px)</button>
+                    </div>
+                    <button type="button" id="btn-close-studio" class="btn-close-studio" aria-label="Close Live Preview">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        <span>Close</span>
+                    </button>
+                </div>
+            </div>
+            <div class="site-switch">
+                <button type="button" class="sw-btn active" data-sw="booyah">BooyahX Arena</button>
+                <button type="button" class="sw-btn" data-sw="aurelia">Aurelia Estates</button>
+            </div>
+        </div>
+        <div id="studio-stage" class="studio-stage">
+            <iframe id="studio-iframe" title="Isolated Live Website" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- ==================== ENGINE: THREE.JS & LIVE STUDIO ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+            /* ----------------------------------------------------------------------
+               1. TOAST, SLIDING NAV PILL, SCROLL REVEAL & COUNTERS
+               ---------------------------------------------------------------------- */
+            const toastEl = document.getElementById('toast');
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                setTimeout(() => toastEl.classList.remove('show'), 2400);
+            }
+
+            const navSlider = document.getElementById('nav-slider');
+            const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+            const sections = ['home', 'about', 'work', 'skills', 'contact'].map(id => document.getElementById(id));
+            let manualLockUntil = 0;
+
+            function moveNavSlider(activeLink) {
+                if (!activeLink) return;
+                navLinks.forEach(l => l.classList.toggle('active', l === activeLink));
+                navSlider.style.width = activeLink.offsetWidth + 'px';
+                navSlider.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+            }
+
+            // Instant smooth pill glide on click/tap
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    manualLockUntil = performance.now() + 650;
+                    moveNavSlider(link);
+                });
+            });
+
+            function syncNavOnScroll() {
+                if (performance.now() < manualLockUntil) return;
+                const mid = window.scrollY + window.innerHeight * 0.42;
+                let currentId = 'home';
+                sections.forEach(sec => { if (sec && sec.offsetTop <= mid) currentId = sec.id; });
+                const target = navLinks.find(l => l.dataset.sec === currentId);
+                if (target) moveNavSlider(target);
+            }
+            window.addEventListener('scroll', syncNavOnScroll, { passive: true });
+            window.addEventListener('resize', () => moveNavSlider(navLinks.find(l => l.classList.contains('active')) || navLinks[0]));
+
+            let countersStarted = false;
+            const revealObs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        if (entry.target.contains(document.getElementById('metrics-row')) && !countersStarted) {
+                            countersStarted = true;
+                            document.querySelectorAll('.metric-num').forEach(el => {
+                                const target = +el.dataset.target;
+                                const pad = el.dataset.pad === 'true';
+                                const suffix = el.dataset.suffix || '';
+                                const start = performance.now();
+                                function step(now) {
+                                    const p = clamp((now - start) / 900, 0, 1);
+                                    const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                                    el.textContent = (pad && val < 10 ? '0' + val : val) + suffix;
+                                    if (p < 1) requestAnimationFrame(step);
+                                }
+                                requestAnimationFrame(step);
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.14 });
+            document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+            // iFrame-safe Clipboard Copy
+            document.getElementById('copy-email').addEventListener('click', function () {
+                const email = this.dataset.email;
+                const ta = document.createElement('textarea');
+                ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                showToast('Email copied: ' + email);
+            });
+
+            // Contact Form: Email & WhatsApp Handlers
+            const contactForm = document.getElementById('contact-form');
+            const waBtn = document.getElementById('btn-send-wa');
+
+            function getContactInputs() {
+                const name = document.getElementById('c-name').value.trim();
+                const email = document.getElementById('c-email').value.trim();
+                const msg = document.getElementById('c-msg').value.trim();
+                if (!name || !email || !msg) {
+                    showToast('Please fill in all fields.');
+                    return null;
+                }
+                return { name, email, msg };
+            }
+
+            contactForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const data = getContactInputs();
+                if (!data) return;
+                const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+                const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.msg}`);
+                window.location.href = `mailto:subhajitbiswas0002@gmail.com?subject=${subject}&body=${body}`;
+                showToast('Opening Email app...');
+                contactForm.reset();
+            });
+
+            waBtn.addEventListener('click', () => {
+                const data = getContactInputs();
+                if (!data) return;
+                const text = encodeURIComponent(`Hi Subhajit, I'm ${data.name} (${data.email}).\n\n${data.msg}`);
+                window.open(`https://wa.me/917679753071?text=${text}`, '_blank', 'noopener,noreferrer');
+                showToast('Opening WhatsApp...');
+                contactForm.reset();
+            });
+
+            /* ----------------------------------------------------------------------
+               2. THREE.JS STUDIO ORBITAL RINGS + SCROLL-CHOREOGRAPHED FLOATING CHIPS
+               ---------------------------------------------------------------------- */
+            let threePaused = false;
+            let pointerX = 0, pointerY = 0;
+            window.addEventListener('pointermove', e => {
+                pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+                pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+            });
+
+            const rig = document.getElementById('portraitRig');
+            const chips = [document.getElementById('chip1'), document.getElementById('chip2'), document.getElementById('chip3')];
+
+            function initStage() {
+                const canvas = document.getElementById('three-bg');
+                let renderer, scene, camera, ringGroup, particles;
+
+                if (typeof THREE !== 'undefined') {
+                    try {
+                        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+                        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                        scene = new THREE.Scene();
+                        camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+                        camera.position.z = 8.5;
+
+                        ringGroup = new THREE.Group();
+                        scene.add(ringGroup);
+
+                        const r1 = new THREE.Mesh(
+                            new THREE.TorusGeometry(2.35, 0.014, 16, 120),
+                            new THREE.MeshBasicMaterial({ color: 0x2563EB, transparent: true, opacity: 0.28 })
+                        );
+                        r1.rotation.x = Math.PI * 0.36;
+
+                        const r2 = new THREE.Mesh(
+                            new THREE.TorusGeometry(2.85, 0.01, 16, 120),
+                            new THREE.MeshBasicMaterial({ color: 0x06B6D4, transparent: true, opacity: 0.22 })
+                        );
+                        r2.rotation.y = Math.PI * 0.3;
+                        r2.rotation.x = -Math.PI * 0.22;
+
+                        const wire = new THREE.Mesh(
+                            new THREE.IcosahedronGeometry(1.9, 1),
+                            new THREE.MeshBasicMaterial({ color: 0x94A3B8, wireframe: true, transparent: true, opacity: 0.12 })
+                        );
+
+                        ringGroup.add(r1, r2, wire);
+
+                        // Subtle Floating Light Particles
+                        const pCount = 70;
+                        const pPos = new Float32Array(pCount * 3);
+                        for (let i = 0; i < pCount; i++) {
+                            pPos[i * 3] = (Math.random() - 0.5) * 14;
+                            pPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+                            pPos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+                        }
+                        const pGeo = new THREE.BufferGeometry();
+                        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+                        particles = new THREE.Points(
+                            pGeo,
+                            new THREE.PointsMaterial({ color: 0x2563EB, size: 0.05, transparent: true, opacity: 0.32 })
+                        );
+                        scene.add(particles);
+
+                        const onResize = () => {
+                            camera.aspect = window.innerWidth / window.innerHeight;
+                            camera.updateProjectionMatrix();
+                            renderer.setSize(window.innerWidth, window.innerHeight, false);
+                        };
+                        onResize();
+                        window.addEventListener('resize', onResize);
+                    } catch (e) { renderer = null; }
+                }
+
+                // Scroll Keyframes across 5 sections: Home -> About -> Work -> Skills -> Contact
+                const keys = [
+                    { xVw: 22,  yVh: 2,   scale: 1.04, rotY: -10, opacity: 1.00, chips: 1 }, // Home (Right)
+                    { xVw: -22, yVh: 2,   scale: 0.96, rotY: 14,  opacity: 1.00, chips: 0 }, // About (Left)
+                    { xVw: -42, yVh: 6,   scale: 0.72, rotY: 22,  opacity: 0.14, chips: 0 }, // Work (Receded for showcase)
+                    { xVw: 22,  yVh: 0,   scale: 0.96, rotY: -12, opacity: 1.00, chips: 1 }, // Skills (Right + chips)
+                    { xVw: 20,  yVh: 2,   scale: 0.98, rotY: -6,  opacity: 1.00, chips: 0 }  // Contact (Right)
+                ];
+
+                let curX = 22, curY = 2, curScale = 1.04, curRotY = -10, curOp = 1;
+                let lastScrollY = window.scrollY, scrollVel = 0, t = 0;
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    if (threePaused) return;
+                    t += 0.012;
+
+                    const sy = window.scrollY;
+                    const rawVel = clamp((sy - lastScrollY) * 0.45, -14, 14);
+                    lastScrollY = sy;
+                    scrollVel = lerp(scrollVel, rawVel, 0.12);
+
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const prog = clamp(sy / maxScroll, 0, 1) * (keys.length - 1);
+                    const idx = Math.min(keys.length - 2, Math.floor(prog));
+                    const lt = prog - idx;
+                    const k0 = keys[idx], k1 = keys[idx + 1];
+
+                    const isMobile = window.innerWidth <= 920;
+                    const tx = isMobile ? 0 : lerp(k0.xVw, k1.xVw, lt);
+                    const ty = isMobile ? (prog < 0.7 ? -16 : -6) : lerp(k0.yVh, k1.yVh, lt);
+                    const ts = isMobile ? (prog < 0.7 ? 0.92 : 0.76) : lerp(k0.scale, k1.scale, lt);
+                    const tr = lerp(k0.rotY, k1.rotY, lt);
+                    const top = isMobile ? (prog < 0.7 ? 0.95 : 0.16) : lerp(k0.opacity, k1.opacity, lt);
+
+                    curX = lerp(curX, tx, 0.08);
+                    curY = lerp(curY, ty, 0.08);
+                    curScale = lerp(curScale, ts, 0.08);
+                    curRotY = lerp(curRotY, tr, 0.08);
+                    curOp = lerp(curOp, top, 0.09);
+
+                    const bobY = Math.sin(t * 1.4) * 8;
+                    const tiltY = curRotY + pointerX * 9;
+                    const tiltX = -pointerY * 6 - scrollVel * 0.75;
+
+                    rig.style.opacity = curOp.toFixed(3);
+                    rig.style.transform = `translate3d(${curX}vw, calc(${curY}vh + ${bobY}px), 0) scale(${curScale}) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+
+                    const chipOp = lerp(k0.chips, k1.chips, lt);
+                    chips.forEach((c, i) => {
+                        if (!c) return;
+                        c.style.opacity = chipOp.toFixed(2);
+                        c.style.transform = `translate3d(0, ${Math.sin(t * 1.6 + i * 2) * 6}px, ${32 + i * 6}px)`;
+                    });
+
+                    if (renderer && ringGroup) {
+                        const vFov = (camera.fov * Math.PI) / 180;
+                        const visH = 2 * Math.tan(vFov / 2) * camera.position.z;
+                        const visW = visH * camera.aspect;
+                        ringGroup.position.x = (curX / 100) * visW;
+                        ringGroup.position.y = -(curY / 100) * visH;
+                        ringGroup.scale.setScalar(curScale * (isMobile ? 0.65 : 1));
+                        ringGroup.rotation.z = t * 0.22;
+                        ringGroup.rotation.y = (tiltY * Math.PI) / 180 + t * 0.15;
+                        ringGroup.rotation.x = (tiltX * Math.PI) / 180;
+                        particles.rotation.y = t * 0.04;
+                        renderer.render(scene, camera);
+                    }
+                }
+                animate();
+            }
+
+            /* ----------------------------------------------------------------------
+               3. ISOLATED LIVE WEBSITE #1: BOOYAHX ARENA (booyahx.in)
+               ---------------------------------------------------------------------- */
+            const SITE_BOOYAHX = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BooyahX Arena — Free Fire MAX &amp; BGMI Tournaments</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070A11;--card:#0F1522;--lime:#A3FF12;--cyan:#00F0D4;--border:rgba(255,255,255,.1);--txt:#F8FAFC;--muted:#94A3B8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif}
+body{background:var(--bg);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,10,17,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{min-height:62px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.brand{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.05em}
+.brand span{color:var(--lime)}
+.nav-links{display:none;gap:18px;font-size:.82rem;font-weight:600;color:var(--muted)}
+@media(min-width:800px){.nav-links{display:flex}}
+.btn-lime{padding:10px 18px;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;background:var(--lime);color:#070A11}
+.btn-cyan{padding:9px 16px;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;background:var(--cyan);color:#070A11}
+.btn-out{padding:8px 14px;border-radius:8px;font-size:.74rem;font-weight:700;border:1px solid var(--border);background:rgba(255,255,255,.04)}
+.hero{padding:44px 0;background:radial-gradient(circle at 82% 20%,rgba(163,255,18,.12),transparent 46%),radial-gradient(circle at 12% 80%,rgba(0,240,212,.12),transparent 46%);border-bottom:1px solid var(--border)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:840px){.hero-grid{grid-template-columns:1.2fr .8fr}}
+.h-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.7rem,4vw,2.85rem);line-height:1.12;margin:10px 0 14px}
+.cd-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:16px 0 20px}
+.cd-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.cd-box strong{display:block;font-family:'Orbitron',sans-serif;font-size:1.3rem;color:var(--lime)}
+.cd-box span{font-size:.66rem;color:var(--muted)}
+.sec{padding:46px 0}
+.sec-h{font-family:'Orbitron',sans-serif;font-size:clamp(1.25rem,2.6vw,1.75rem);margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:.86rem;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{padding:7px 14px;border-radius:8px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--border);color:var(--muted)}
+.tab.active{background:var(--lime);color:#070A11;border-color:var(--lime)}
+.grid-3{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:740px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.badge-ff{background:rgba(163,255,18,.14);color:var(--lime);border:1px solid rgba(163,255,18,.4);padding:3px 8px;border-radius:5px;font-size:.68rem;font-weight:700}
+.badge-bgmi{background:rgba(0,240,212,.14);color:var(--cyan);border:1px solid rgba(0,240,212,.4);padding:3px 8px;border-radius:5px;font-size:.68rem;font-weight:700}
+.slot-bar{height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.slot-fill{height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan))}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+th{color:var(--lime);cursor:pointer}
+tr.flash td{background:rgba(163,255,18,.14)}
+.br-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.br-grid{grid-template-columns:1fr 1fr 1fr .85fr;align-items:center}}
+.m-box{background:#0A0E17;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.t-btn{display:flex;justify-content:space-between;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,.04);font-size:.8rem;font-weight:600;border:1px solid transparent}
+.t-btn.win{border-color:var(--lime);background:rgba(163,255,18,.14);color:var(--lime)}
+.inp{width:100%;padding:11px 12px;border-radius:8px;background:#070A11;border:1px solid var(--border);color:#fff;font-family:inherit;font-size:.85rem}
+.f-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.f-grid{grid-template-columns:repeat(2,1fr)}}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--lime);color:#070A11;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.8rem;display:none;z-index:300}
+.modal{position:fixed;inset:0;background:rgba(5,7,12,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal.open{display:flex}
+.pass{background:#0F1522;border:1.5px solid var(--lime);border-radius:14px;max-width:420px;width:100%;padding:22px;text-align:center}
+footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a href="#top" class="brand">BOOYAH<span>X</span> ARENA</a>
+  <nav class="nav-links"><a href="#rooms">Tournaments</a><a href="#leaderboard">Leaderboard</a><a href="#bracket">4v4 Bracket</a><a href="#register">Register</a></nav>
+  <a href="#register" class="btn-lime">REGISTER SQUAD</a>
+</div></header>
+
+<section id="top" class="hero"><div class="wrap hero-grid">
+  <div>
+    <span style="color:var(--cyan);font-weight:700;font-size:.76rem;letter-spacing:.14em;">● ₹2,50,000 PRIZE POOL • LIVE CUSTOM TOURNAMENTS</span>
+    <h1 class="h-title">FREE FIRE MAX &amp; <span style="color:var(--lime);">BGMI</span> ARENA</h1>
+    <div class="cd-row">
+      <div class="cd-box"><strong id="cd-h">01</strong><span>HOURS</span></div>
+      <div class="cd-box"><strong id="cd-m">42</strong><span>MINS</span></div>
+      <div class="cd-box"><strong id="cd-s">18</strong><span>SECS</span></div>
+    </div>
+    <div class="tabs" id="g-tabs">
+      <button class="tab active" data-g="All">All Games</button>
+      <button class="tab" data-g="Free Fire MAX">Free Fire MAX</button>
+      <button class="tab" data-g="BGMI">BGMI</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:rgba(163,255,18,.35);">
+    <span style="font-size:.72rem;font-weight:700;color:var(--lime);">SEASON PRIZE POOL</span>
+    <h3 style="font-family:Orbitron,sans-serif;font-size:1.55rem;">₹2,50,000 INR</h3>
+    <p style="font-size:.82rem;color:var(--muted);">Instant UPI payouts for Booyah &amp; WWCD winners. Unlock any custom room's Room ID &amp; Password Vault below.</p>
+    <button class="btn-cyan" id="open-vault-hero">OPEN ROOM ID VAULT</button>
+  </div>
+</div></section>
+
+<section id="rooms" class="sec"><div class="wrap">
+  <h2 class="sec-h">6 LIVE CUSTOM TOURNAMENTS</h2>
+  <p class="sec-sub">Check live slot availability, entry fees, and open the Room ID &amp; Password Vault.</p>
+  <div class="grid-3" id="tour-grid"></div>
+</div></section>
+
+<section id="leaderboard" class="sec" style="background:#0A0E17;border-top:1px solid var(--border);border-bottom:1px solid var(--border);"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+    <div><h2 class="sec-h">BOOYAH / WWCD POINTS TABLE</h2><p class="sec-sub" style="margin:0;">Click headers to sort by Kills, Booyah/WWCD, or Total Points.</p></div>
+    <button id="sim-btn" class="btn-cyan">SIMULATE NEXT MATCH</button>
+  </div>
+  <div id="sim-note" style="display:none;padding:10px 14px;border-radius:8px;background:rgba(163,255,18,.12);border:1px solid var(--lime);color:#ECFCCB;font-size:.82rem;margin-bottom:12px;"></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>RANK</th><th>SQUAD</th><th>GAME</th><th data-sort="wins">BOOYAH/WWCD ↕</th><th data-sort="kills">KILLS ↕</th><th data-sort="total">TOTAL PTS ↕</th></tr></thead>
+    <tbody id="lb-body"></tbody>
+  </table></div>
+</div></section>
+
+<section id="bracket" class="sec"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+    <div><h2 class="sec-h">4v4 KNOCKOUT BRACKET</h2><p class="sec-sub" style="margin:0;">Click teams to advance winners through Quarter-Finals, Semi-Finals, and Champion.</p></div>
+    <button id="br-rst" class="btn-out">Reset Bracket</button>
+  </div>
+  <div class="br-grid" id="br-grid"></div>
+</div></section>
+
+<section id="register" class="sec" style="background:#0A0E17;border-top:1px solid var(--border);"><div class="wrap">
+  <h2 class="sec-h">SQUAD REGISTRATION + DIGITAL QR PASS</h2>
+  <p class="sec-sub">Register your squad to join the live roster and generate an instant SVG QR Entry Pass.</p>
+  <form id="reg-form" class="card" style="margin-bottom:20px;">
+    <div class="f-grid">
+      <input id="r-sq" class="inp" placeholder="Squad Name (e.g. Bengal Strikers)" required>
+      <input id="r-cap" class="inp" placeholder="IGL / Captain Name" required>
+      <select id="r-game" class="inp"><option>Free Fire MAX</option><option>BGMI</option></select>
+      <input id="r-uid" class="inp" type="number" placeholder="Game UID" required>
+      <select id="r-mode" class="inp"><option>Bermuda Squad Cup</option><option>Erangel Pro Scrims</option><option>Clash Squad 4v4</option><option>TDM 4v4</option></select>
+      <button type="submit" class="btn-lime">GENERATE QR ENTRY PASS</button>
+    </div>
+  </form>
+  <div id="roster-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;"></div>
+</div></section>
+
+<footer><div class="wrap">BOOYAHX ARENA © 2026 • Free Fire MAX &amp; BGMI Indian Esports Portal</div></footer>
+<div id="toast" class="toast"></div>
+<div id="vault-modal" class="modal"><div class="pass" id="vault-body"></div></div>
+<div id="pass-modal" class="modal"><div class="pass" id="pass-body"></div></div>
+
+<script>
+(function(){
+  const rooms=[
+    {id:1,g:'Free Fire MAX',name:'Bermuda Squad Cup',prize:'₹60,000',entry:'FREE',filled:42,max:48,rid:'84920188',pw:'BXFF01'},
+    {id:2,g:'BGMI',name:'Erangel Pro Scrims',prize:'₹75,000',entry:'₹50',filled:86,max:100,rid:'55109244',pw:'BGMI99'},
+    {id:3,g:'Free Fire MAX',name:'Clash Squad 4v4',prize:'₹35,000',entry:'FREE',filled:14,max:16,rid:'77412033',pw:'CS4V4X'},
+    {id:4,g:'BGMI',name:'TDM 4v4',prize:'₹25,000',entry:'₹30',filled:12,max:16,rid:'66201944',pw:'TDMPRO'},
+    {id:5,g:'Free Fire MAX',name:'Purgatory Rush',prize:'₹25,000',entry:'FREE',filled:38,max:48,rid:'91204411',pw:'PURG26'},
+    {id:6,g:'BGMI',name:'Miramar Masters',prize:'₹30,000',entry:'₹40',filled:74,max:100,rid:'33491822',pw:'MIRA07'}
+  ];
+  let curG='All';
+  function toast(m){const el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(()=>el.style.display='none',2000)}
+  function copyTxt(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast('Copied: '+t)}
+
+  const vm=document.getElementById('vault-modal'), vb=document.getElementById('vault-body');
+  vm.onclick=e=>{if(e.target===vm)vm.classList.remove('open')};
+  function openVault(r){
+    vb.innerHTML=\`<div style="font-size:.72rem;color:var(--cyan);font-weight:700;letter-spacing:.12em;">ROOM ID &amp; PASSWORD VAULT</div>
+    <h3 style="font-family:Orbitron,sans-serif;margin:8px 0 14px;">\${r.name} (\${r.g})</h3>
+    <div style="background:#070A11;padding:12px;border-radius:8px;border:1px solid var(--border);font-family:Orbitron,sans-serif;font-size:.82rem;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span>ID: <strong style="color:var(--lime);">\${r.rid}</strong></span><button class="btn-out" id="cp-id">Copy ID</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><span>PASS: <strong style="color:var(--cyan);">\${r.pw}</strong></span><button class="btn-out" id="cp-pw">Copy Pass</button></div>
+    </div>
+    <button class="btn-lime" onclick="document.getElementById('vault-modal').classList.remove('open')">Close Vault</button>\`;
+    document.getElementById('cp-id').onclick=()=>copyTxt(r.rid);
+    document.getElementById('cp-pw').onclick=()=>copyTxt(r.pw);
+    vm.classList.add('open');
+  }
+  document.getElementById('open-vault-hero').onclick=()=>openVault(rooms[0]);
+
+  function renderRooms(){
+    const list=rooms.filter(t=>curG==='All'||t.g===curG);
+    document.getElementById('tour-grid').innerHTML=list.map(t=>{
+      const pct=Math.round((t.filled/t.max)*100);
+      return \`<div class="card">
+        <div style="display:flex;justify-content:space-between;"><span class="\${t.g==='BGMI'?'badge-bgmi':'badge-ff'}">\${t.g}</span><span style="font-size:.72rem;color:var(--lime);font-weight:700;">\${t.entry}</span></div>
+        <strong style="font-family:Orbitron,sans-serif;font-size:.96rem;">\${t.name}</strong>
+        <div style="font-size:.78rem;color:var(--muted);">Prize Pool: <strong style="color:#fff;">\${t.prize}</strong> • Slots: \${t.filled}/\${t.max}</div>
+        <div class="slot-bar"><div class="slot-fill" style="width:\${pct}%"></div></div>
+        <button class="btn-out" data-vault="\${t.id}" style="margin-top:4px;">Unlock Room ID &amp; Pass</button>
+      </div>\`;
+    }).join('');
+    document.querySelectorAll('[data-vault]').forEach(b=>b.onclick=()=>openVault(rooms.find(x=>x.id===+b.dataset.vault)));
+  }
+  renderRooms();
+  document.querySelectorAll('#g-tabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#g-tabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');curG=b.dataset.g;renderRooms()});
+
+  let sec=6138;
+  setInterval(()=>{sec=Math.max(0,sec-1);document.getElementById('cd-h').textContent=String(Math.floor(sec/3600)).padStart(2,'0');document.getElementById('cd-m').textContent=String(Math.floor((sec%3600)/60)).padStart(2,'0');document.getElementById('cd-s').textContent=String(sec%60).padStart(2,'0')},1000);
+
+  let sortKey='total', flashSq='';
+  const lb=[
+    {name:'GodLike FF',g:'Free Fire MAX',wins:3,kills:42,place:48},
+    {name:'Team Soul-X',g:'BGMI',wins:2,kills:39,place:44},
+    {name:'Bengal Rushers',g:'Free Fire MAX',wins:2,kills:31,place:36},
+    {name:'Hydra Alpha',g:'BGMI',wins:1,kills:28,place:34},
+    {name:'Apex Ignis',g:'Free Fire MAX',wins:1,kills:24,place:29}
+  ];
+  function renderLB(){
+    const list=lb.map(x=>({...x,total:x.kills+x.place})).sort((a,b)=>b[sortKey]-a[sortKey]);
+    document.getElementById('lb-body').innerHTML=list.map((x,i)=>\`<tr class="\${x.name===flashSq?'flash':''}"><td>#\${i+1}</td><td><strong>\${x.name}</strong></td><td>\${x.g}</td><td style="color:var(--cyan);font-weight:700;">\${x.wins}</td><td>\${x.kills}</td><td style="font-family:Orbitron,sans-serif;color:var(--lime);font-weight:700;">\${x.total}</td></tr>\`).join('');
+  }
+  renderLB();
+  document.querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.sort;renderLB()});
+  document.getElementById('sim-btn').onclick=()=>{
+    const w=Math.floor(Math.random()*lb.length);
+    lb.forEach((t,i)=>{t.kills+=Math.floor(3+Math.random()*10);if(i===w){t.wins++;t.place+=12;}else{t.place+=Math.floor(2+Math.random()*6);}});
+    flashSq=lb[w].name;
+    const n=document.getElementById('sim-note');n.style.display='block';n.innerHTML=\`Match Simulated — Winner: <strong>\${flashSq}</strong> (+12 Placement Pts)\`;
+    renderLB();
+  };
+
+  const qf=[['GodLike FF','Apex Ignis'],['Bengal Rushers','Shadow X4'],['Team Soul-X','Viper Esports'],['Hydra Alpha','Entity Tactix']];
+  let sf=[null,null,null,null], gf=[null,null], ch=null;
+  function renderBr(){
+    const el=document.getElementById('br-grid');
+    el.innerHTML=\`
+      <div>\${qf.map((m,i)=>\`<div class="m-box">\${m.map(t=>\`<button class="t-btn \${sf[i]===t?'win':''}" data-r="q" data-i="\${i}" data-t="\${t}"><span>\${t}</span><span>\${sf[i]===t?'WIN':''}</span></button>\`).join('')}</div>\`).join('')}</div>
+      <div>\${[0,1].map(i=>\`<div class="m-box">\${[sf[i*2]||'TBD',sf[i*2+1]||'TBD'].map(t=>\`<button class="t-btn \${gf[i]===t&&t!=='TBD'?'win':''}" data-r="s" data-i="\${i}" data-t="\${t}"><span>\${t}</span><span>\${gf[i]===t&&t!=='TBD'?'WIN':''}</span></button>\`).join('')}</div>\`).join('')}</div>
+      <div><div class="m-box">\${[gf[0]||'TBD',gf[1]||'TBD'].map(t=>\`<button class="t-btn \${ch===t&&t!=='TBD'?'win':''}" data-r="f" data-i="0" data-t="\${t}"><span>\${t}</span><span>\${ch===t&&t!=='TBD'?'WIN':''}</span></button>\`).join('')}</div></div>
+      <div class="card" style="text-align:center;border-color:var(--lime);align-items:center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A3FF12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><small style="color:var(--muted);">CHAMPION</small><strong style="font-family:Orbitron,sans-serif;color:var(--lime);">\${ch||'CLICK TO ADVANCE'}</strong></div>\`;
+    el.querySelectorAll('.t-btn').forEach(b=>b.onclick=()=>{const r=b.dataset.r,i=+b.dataset.i,t=b.dataset.t;if(t==='TBD')return;if(r==='q'){sf[i]=t;gf[Math.floor(i/2)]=null;ch=null;}if(r==='s'){gf[i]=t;ch=null;}if(r==='f'){ch=t;toast('Champion: '+t);}renderBr();});
+  }
+  renderBr();
+  document.getElementById('br-rst').onclick=()=>{sf=[null,null,null,null];gf=[null,null];ch=null;renderBr()};
+
+  const roster=[{slot:12,sq:'GodLike FF',cap:'GL_Aarav',g:'Free Fire MAX',m:'Bermuda Squad Cup'},{slot:24,sq:'Team Soul-X',cap:'SX_Kabir',g:'BGMI',m:'Erangel Pro Scrims'}];
+  function renderRoster(){document.getElementById('roster-grid').innerHTML=roster.map(r=>\`<div class="card" style="padding:12px;gap:4px;"><strong style="color:var(--lime);font-size:.76rem;">SLOT #\${r.slot}</strong><strong>\${r.sq}</strong><span style="font-size:.74rem;color:var(--muted);">\${r.cap} • \${r.g} (\${r.m})</span></div>\`).join('')}
+  renderRoster();
+
+  const pm=document.getElementById('pass-modal');
+  pm.onclick=e=>{if(e.target===pm)pm.classList.remove('open')};
+  document.getElementById('reg-form').onsubmit=e=>{
+    e.preventDefault();
+    const sq=document.getElementById('r-sq').value.trim(), cap=document.getElementById('r-cap').value.trim(), g=document.getElementById('r-game').value, uid=document.getElementById('r-uid').value.trim(), m=document.getElementById('r-mode').value;
+    const slot=Math.floor(10+Math.random()*89);
+    roster.unshift({slot,sq,cap,g,m}); lb.push({name:sq,g,wins:0,kills:0,place:0});
+    renderRoster(); renderLB(); e.target.reset();
+    document.getElementById('pass-body').innerHTML=\`<div style="font-size:.74rem;color:var(--lime);font-weight:700;letter-spacing:.12em;">DIGITAL QR ENTRY PASS</div><h3 style="font-family:Orbitron,sans-serif;margin:8px 0;">\${sq}</h3><p style="font-size:.8rem;color:var(--muted);margin-bottom:12px;">SLOT #\${slot} • \${g} (\${m})<br>IGL: \${cap} (UID: \${uid})</p><svg viewBox="0 0 100 100" width="110" height="110" style="background:#fff;padding:6px;border-radius:8px;margin-bottom:14px;"><rect x="6" y="6" width="24" height="24" fill="#070A11"/><rect x="12" y="12" width="12" height="12" fill="#fff"/><rect x="15" y="15" width="6" height="6" fill="#070A11"/><rect x="70" y="6" width="24" height="24" fill="#070A11"/><rect x="76" y="12" width="12" height="12" fill="#fff"/><rect x="79" y="15" width="6" height="6" fill="#070A11"/><rect x="6" y="70" width="24" height="24" fill="#070A11"/><rect x="12" y="76" width="12" height="12" fill="#fff"/><rect x="15" y="79" width="6" height="6" fill="#070A11"/><rect x="38" y="38" width="24" height="24" fill="#A3FF12"/><rect x="68" y="68" width="20" height="20" fill="#070A11"/></svg><div style="display:flex;gap:8px;justify-content:center;"><button class="btn-lime" onclick="window.print()">Print Pass</button><button class="btn-out" onclick="document.getElementById('pass-modal').classList.remove('open')">Close</button></div>\`;
+    pm.classList.add('open');
+  };
+})();
+<\/script>
+</body></html>`;
+
+            /* ----------------------------------------------------------------------
+               4. ISOLATED LIVE WEBSITE #2: AURELIA ESTATES (aureliaestates.in)
+               ---------------------------------------------------------------------- */
+            const SITE_AURELIA = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aurelia Estates — Luxury Indian Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9F8F4;--ink:#111111;--gold:#C5A059;--muted:#646059;--border:rgba(17,17,17,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif}
+body{background:var(--bg);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.nav{position:sticky;top:0;z-index:60;background:rgba(249,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;letter-spacing:.04em}
+.nav-links{display:none;gap:22px;font-size:.84rem;font-weight:500;color:var(--muted)}
+@media(min-width:800px){.nav-links{display:flex}}
+.btn-dark{padding:10px 18px;background:var(--ink);color:var(--gold);font-weight:600;font-size:.82rem;border-radius:6px}
+.hero{background:var(--ink);color:#F9F8F4;padding:52px 0}
+.kicker{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;margin:10px 0 14px}
+.sec{padding:52px 0}
+.sec-h{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.f-bar{background:#fff;border:1px solid var(--border);padding:16px;border-radius:10px;display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+@media(min-width:800px){.f-bar{grid-template-columns:1fr 1fr 1.4fr;align-items:end}}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:#fff;font-family:inherit;font-size:.85rem}
+.p-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:740px){.p-grid{grid-template-columns:repeat(3,1fr)}}
+.p-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.p-art{height:160px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.emi-box{background:var(--ink);color:#F9F8F4;border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:820px){.emi-box{grid-template-columns:1.1fr .9fr}}
+.sl{margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px;color:#D6D1C7}
+.sl input{width:100%;accent-color:var(--gold)}
+.v-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:800px){.v-grid{grid-template-columns:1.1fr .9fr}}
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal.open{display:flex}
+.m-card{background:#fff;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;border-radius:12px;padding:22px}
+.v-tabs{display:flex;gap:8px;margin-bottom:12px}
+.v-tab{padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-size:.78rem;font-weight:600}
+.v-tab.active{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.hs{cursor:pointer}
+.hs:hover{fill:rgba(197,160,89,.42)}
+footer{background:var(--ink);color:#B8B2A6;padding:26px 0;text-align:center;font-size:.8rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a href="#top" class="brand">AURELIA ESTATES</a>
+  <nav class="nav-links"><a href="#residences">Residences</a><a href="#emi">EMI Calculator</a><a href="#visit">VIP Viewing</a></nav>
+  <a href="#visit" class="btn-dark">Private Viewing</a>
+</div></header>
+
+<section id="top" class="hero"><div class="wrap">
+  <div class="kicker">CURATED INDIAN ARCHITECTURE • RERA VERIFIED</div>
+  <h1 class="h-title">Timeless Residences Across India.</h1>
+  <p style="color:#C8C2B8;max-width:540px;font-size:.94rem;">Explore architectural penthouses, sky villas, and heritage estates across Mumbai, Bengaluru, New Delhi, Goa, and Kolkata.</p>
+</div></section>
+
+<section id="residences" class="sec"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div><h2 class="sec-h">6 Luxury Indian Residences</h2><p class="sec-sub" style="margin:0;">Filter by city, BHK, and budget. Click any residence for Interior, Exterior &amp; SVG Blueprint Floor Plans.</p></div>
+    <span id="cnt" style="font-size:.82rem;font-weight:700;color:var(--gold);">6 Residences</span>
+  </div>
+  <div class="f-bar">
+    <div><label style="font-size:.72rem;color:var(--muted);">City</label><select id="f-city" class="inp"><option>All</option><option>Mumbai</option><option>Bengaluru</option><option>New Delhi</option><option>Goa</option><option>Kolkata</option></select></div>
+    <div><label style="font-size:.72rem;color:var(--muted);">Configuration</label><select id="f-cfg" class="inp"><option>All</option><option>3 BHK</option><option>4 BHK</option><option>Villa</option></select></div>
+    <div><label style="font-size:.72rem;color:var(--muted);">Max Price: <strong id="bud-v">₹18.5 Cr</strong></label><input id="f-bud" type="range" min="2.4" max="18.5" step="0.5" value="18.5" style="width:100%;accent-color:var(--gold);margin-top:8px;"></div>
+  </div>
+  <div class="p-grid" id="p-grid"></div>
+</div></section>
+
+<section id="emi" class="sec"><div class="wrap">
+  <h2 class="sec-h">₹ INR Home Loan EMI Calculator</h2>
+  <p class="sec-sub">Adjust property value, down payment %, interest rate, and tenure for live monthly EMI &amp; breakdown.</p>
+  <div class="emi-box">
+    <div>
+      <div class="sl"><label><span>Property Value</span><strong id="ep-v">₹6.00 Cr</strong></label><input id="ep" type="range" min="1" max="20" step="0.5" value="6"></div>
+      <div class="sl"><label><span>Down Payment (%)</span><strong id="ed-v">25%</strong></label><input id="ed" type="range" min="10" max="50" step="5" value="25"></div>
+      <div class="sl"><label><span>Interest Rate (% p.a.)</span><strong id="er-v">8.5%</strong></label><input id="er" type="range" min="7" max="12" step="0.1" value="8.5"></div>
+      <div class="sl"><label><span>Loan Tenure</span><strong id="et-v">20 Years</strong></label><input id="et" type="range" min="5" max="30" step="1" value="20"></div>
+    </div>
+    <div style="text-align:center;">
+      <svg viewBox="0 0 180 180" width="180" height="180" style="margin-bottom:10px;">
+        <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18"/>
+        <circle id="e-ring" cx="90" cy="90" r="68" fill="none" stroke="#C5A059" stroke-width="18" stroke-dasharray="427" stroke-dashoffset="180" transform="rotate(-90 90 90)"/>
+        <text x="90" y="82" text-anchor="middle" fill="#B8B2A6" font-size="10">MONTHLY EMI</text>
+        <text id="e-emi" x="90" y="103" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">₹3.90 L</text>
+      </svg>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.75rem;">
+        <div style="background:rgba(255,255,255,.06);padding:8px;border-radius:6px;"><span style="color:#B8B2A6;display:block;font-size:.66rem;">LOAN</span><strong id="e-pr" style="color:var(--gold);">₹4.50 Cr</strong></div>
+        <div style="background:rgba(255,255,255,.06);padding:8px;border-radius:6px;"><span style="color:#B8B2A6;display:block;font-size:.66rem;">INTEREST</span><strong id="e-in">₹4.87 Cr</strong></div>
+        <div style="background:rgba(255,255,255,.06);padding:8px;border-radius:6px;"><span style="color:#B8B2A6;display:block;font-size:.66rem;">TOTAL PAYABLE</span><strong id="e-tot">₹9.37 Cr</strong></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit" class="sec"><div class="wrap">
+  <h2 class="sec-h">Private Site Visit Scheduler</h2>
+  <p class="sec-sub">Reserve a private viewing to generate your instant confirmed VIP Viewing Pass.</p>
+  <div class="v-grid">
+    <form id="v-form" style="background:#fff;border:1px solid var(--border);padding:20px;border-radius:10px;display:flex;flex-direction:column;gap:12px;">
+      <select id="v-prop" class="inp"></select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <input id="v-date" type="date" class="inp" required>
+        <select id="v-slot" class="inp"><option>10:30 AM</option><option>2:30 PM</option><option>5:00 PM</option></select>
+      </div>
+      <input id="v-name" class="inp" placeholder="Visitor Full Name" required>
+      <button type="submit" class="btn-dark">Generate VIP Viewing Pass</button>
+    </form>
+    <div id="v-pass" style="background:var(--ink);color:#F9F8F4;padding:24px;border-radius:12px;border:1.5px solid var(--gold);display:flex;flex-direction:column;justify-content:center;">
+      <div class="kicker">AURELIA PRIVATE CONCIERGE</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:8px 0;">VIP Viewing Pass</h3>
+      <p style="font-size:.84rem;color:#D6D1C7;">Complete the scheduler to generate your confirmed viewing pass.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">AURELIA ESTATES © 2026 • Luxury Indian Real Estate Portal</div></footer>
+<div id="p-modal" class="modal"><div class="m-card" id="p-mbody"></div></div>
+
+<script>
+(function(){
+  const props=[
+    {id:1,name:'Mumbai Sea-Facing Penthouse',city:'Mumbai',cfg:'4 BHK',price:18.5,area:'6,200 sq.ft',bg:'linear-gradient(135deg,#251D19,#101116)'},
+    {id:2,name:'Bengaluru Sky Villa',city:'Bengaluru',cfg:'Villa',price:6.8,area:'4,400 sq.ft',bg:'linear-gradient(135deg,#1D2231,#101319)'},
+    {id:3,name:'Lutyens Courtyard Estate',city:'New Delhi',cfg:'Villa',price:14.2,area:'5,800 sq.ft',bg:'linear-gradient(135deg,#2A2118,#121214)'},
+    {id:4,name:'Goa Cliffside Villa',city:'Goa',cfg:'Villa',price:5.4,area:'3,850 sq.ft',bg:'linear-gradient(135deg,#1A2B2C,#0F1518)'},
+    {id:5,name:'Kolkata Heritage Residence',city:'Kolkata',cfg:'4 BHK',price:4.2,area:'3,400 sq.ft',bg:'linear-gradient(135deg,#2C2017,#141110)'},
+    {id:6,name:'Bandra Horizon Suite',city:'Mumbai',cfg:'3 BHK',price:2.9,area:'2,650 sq.ft',bg:'linear-gradient(135deg,#1F261F,#101410)'}
+  ];
+  document.getElementById('v-prop').innerHTML=props.map(p=>\`<option>\${p.name} — \${p.city} (₹\${p.price} Cr)</option>\`).join('');
+
+  function renderProps(){
+    const c=document.getElementById('f-city').value, g=document.getElementById('f-cfg').value, b=+document.getElementById('f-bud').value;
+    document.getElementById('bud-v').textContent='₹'+b.toFixed(1)+' Cr';
+    const list=props.filter(p=>(c==='All'||p.city===c)&&(g==='All'||p.cfg===g)&&p.price<=b);
+    document.getElementById('cnt').textContent=list.length+' Residences';
+    document.getElementById('p-grid').innerHTML=list.map(p=>\`<div class="p-card">
+      <div class="p-art" style="background:\${p.bg}">
+        <span style="align-self:flex-start;font-size:.68rem;padding:3px 8px;background:rgba(197,160,89,.25);border:1px solid #C5A059;color:#F3DFC1;border-radius:4px;">\${p.cfg}</span>
+        <div><div style="font-size:.7rem;color:#D6B77B;">\${p.city.toUpperCase()}</div><strong style="font-family:'Playfair Display',serif;font-size:1.12rem;">\${p.name}</strong></div>
+      </div>
+      <div style="padding:14px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;"><strong>₹\${p.price} Cr</strong><span style="font-size:.8rem;color:var(--muted);">\${p.area}</span></div>
+        <button class="btn-dark" style="margin-top:6px;" data-open="\${p.id}">Inspect &amp; Floor Plan</button>
+      </div>
+    </div>\`).join('');
+    document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>openModal(props.find(x=>x.id===+btn.dataset.open)));
+  }
+  renderProps();
+  ['f-city','f-cfg','f-bud'].forEach(id=>document.getElementById(id).oninput=renderProps);
+
+  const pm=document.getElementById('p-modal'), pb=document.getElementById('p-mbody');
+  pm.onclick=e=>{if(e.target===pm)pm.classList.remove('open')};
+  function openModal(p){
+    pb.innerHTML=\`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div><h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;">\${p.name}</h3><span style="font-size:.78rem;color:var(--muted);">\${p.city} • \${p.cfg} • ₹\${p.price} Cr • \${p.area}</span></div>
+      <button onclick="document.getElementById('p-modal').classList.remove('open')" style="font-size:1.2rem;">✕</button>
+    </div>
+    <div class="v-tabs">
+      <button class="v-tab active" data-vt="bp">SVG Blueprint</button>
+      <button class="v-tab" data-vt="int">Interior</button>
+      <button class="v-tab" data-vt="ext">Exterior</button>
+    </div>
+    <div id="hs-info" style="font-size:.84rem;color:#8A6D30;font-weight:600;margin-bottom:10px;">Tap any room hotspot below to inspect exact sq. ft. specifications.</div>
+    <div id="vt-stage">
+      <svg viewBox="0 0 460 220" width="100%" style="background:#111111;border-radius:8px;padding:10px;">
+        <rect class="hs" data-i="Living Salon: 1,040 sq.ft — Italian Marble & 14ft Panoramic Glass" x="15" y="15" width="195" height="110" fill="rgba(197,160,89,.16)" stroke="#C5A059" stroke-width="1.5"/>
+        <text x="112" y="74" text-anchor="middle" fill="#fff" font-size="11" pointer-events="none">LIVING SALON</text>
+        <rect class="hs" data-i="Master Suite: 680 sq.ft — Burmese Teak & Walk-in Dressing Atelier" x="210" y="15" width="235" height="85" fill="rgba(255,255,255,.06)" stroke="#C5A059" stroke-width="1.5"/>
+        <text x="327" y="62" text-anchor="middle" fill="#C5A059" font-size="11" pointer-events="none">MASTER SUITE</text>
+        <rect class="hs" data-i="Private Pool: 480 sq.ft — Temperature-Controlled Infinity Edge" x="15" y="125" width="195" height="80" fill="rgba(255,255,255,.04)" stroke="#C5A059" stroke-width="1.5"/>
+        <text x="112" y="168" text-anchor="middle" fill="#CBD5E1" font-size="10" pointer-events="none">PRIVATE POOL</text>
+        <rect class="hs" data-i="Sky Deck: 560 sq.ft — Horizon Lounge & Private Bar" x="210" y="100" width="235" height="105" fill="rgba(197,160,89,.1)" stroke="#C5A059" stroke-width="1.5"/>
+        <text x="327" y="156" text-anchor="middle" fill="#CBD5E1" font-size="10" pointer-events="none">SKY DECK</text>
+      </svg>
+    </div>\`;
+    const bindHs=()=>pb.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{document.getElementById('hs-info').textContent=h.dataset.i});
+    bindHs();
+    const bpHtml=document.getElementById('vt-stage').innerHTML;
+    pb.querySelectorAll('.v-tab').forEach(tb=>tb.onclick=()=>{
+      pb.querySelectorAll('.v-tab').forEach(x=>x.classList.remove('active'));tb.classList.add('active');
+      const st=document.getElementById('vt-stage');
+      if(tb.dataset.vt==='bp'){st.innerHTML=bpHtml;bindHs();document.getElementById('hs-info').textContent='Tap any room hotspot below to inspect exact sq. ft. specifications.';}
+      else if(tb.dataset.vt==='int'){st.innerHTML=\`<div style="height:210px;border-radius:8px;background:linear-gradient(135deg,#2B251D,#141210);display:flex;align-items:center;justify-content:center;color:#F3DFC1;font-family:'Playfair Display',serif;font-size:1.2rem;border:1px solid #C5A059;">Italian Marble Salon • 14ft Floor-to-Ceiling Glass</div>\`;document.getElementById('hs-info').textContent='Interior View — Bespoke lighting & acoustic glazing.';}
+      else{st.innerHTML=\`<div style="height:210px;border-radius:8px;background:\${p.bg};display:flex;align-items:center;justify-content:center;color:#F3DFC1;font-family:'Playfair Display',serif;font-size:1.2rem;border:1px solid #C5A059;">\${p.name} • Private Facade &amp; Landscaped Deck</div>\`;document.getElementById('hs-info').textContent='Exterior View — RERA Verified Architectural Elevation.';}
+    });
+    pm.classList.add('open');
+  }
+
+  function calcEMI(){
+    const P=+document.getElementById('ep').value, dp=+document.getElementById('ed').value, r=+document.getElementById('er').value, y=+document.getElementById('et').value;
+    document.getElementById('ep-v').textContent='₹'+P.toFixed(2)+' Cr';
+    document.getElementById('ed-v').textContent=dp+'%';
+    document.getElementById('er-v').textContent=r.toFixed(1)+'%';
+    document.getElementById('et-v').textContent=y+' Years';
+    const loan=P*(1-dp/100)*1e7, mr=r/1200, n=y*12;
+    const emi=(loan*mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1);
+    const tot=emi*n, intr=tot-loan;
+    document.getElementById('e-emi').textContent=emi>=1e5?'₹'+(emi/1e5).toFixed(2)+' L':'₹'+Math.round(emi).toLocaleString('en-IN');
+    document.getElementById('e-pr').textContent='₹'+(loan/1e7).toFixed(2)+' Cr';
+    document.getElementById('e-in').textContent='₹'+(intr/1e7).toFixed(2)+' Cr';
+    document.getElementById('e-tot').textContent='₹'+(tot/1e7).toFixed(2)+' Cr';
+    document.getElementById('e-ring').setAttribute('stroke-dashoffset',String(427*(1-(loan/tot))));
+  }
+  ['ep','ed','er','et'].forEach(id=>document.getElementById(id).oninput=calcEMI);
+  calcEMI();
+
+  document.getElementById('v-form').onsubmit=e=>{
+    e.preventDefault();
+    const ref='AUR-'+Math.floor(10000+Math.random()*90000);
+    document.getElementById('v-pass').innerHTML=\`<div style="text-align:center;"><div class="kicker">CONFIRMED VIP VIEWING PASS</div><h3 style="font-family:'Playfair Display',serif;color:var(--gold);margin:6px 0;">\${document.getElementById('v-prop').value}</h3><p style="font-size:.82rem;color:#E2DDD3;margin-bottom:12px;">Ref: <strong>\${ref}</strong> • \${document.getElementById('v-date').value} at \${document.getElementById('v-slot').value}<br>Guest: \${document.getElementById('v-name').value}</p><button class="btn-dark" style="background:var(--gold);color:#111111;" onclick="window.print()">Print VIP Pass</button></div>\`;
+    e.target.reset();
+  };
+})();
+<\/script>
+</body></html>`;
+
+            /* ----------------------------------------------------------------------
+               5. FULL-SCREEN LIVE WEBSITE STUDIO CONTROLLER
+               ---------------------------------------------------------------------- */
+            const SITES = {
+                booyah: { url: 'https://booyahx.in', html: SITE_BOOYAHX },
+                aurelia: { url: 'https://aureliaestates.in', html: SITE_AURELIA }
+            };
+            const overlay = document.getElementById('studio-overlay');
+            const iframe = document.getElementById('studio-iframe');
+            const urlEl = document.getElementById('studio-url-text');
+            const stage = document.getElementById('studio-stage');
+
+            function loadSite(key) {
+                const s = SITES[key] || SITES.booyah;
+                urlEl.textContent = s.url;
+                iframe.srcdoc = s.html;
+                document.querySelectorAll('.sw-btn').forEach(b => b.classList.toggle('active', b.dataset.sw === key));
+            }
+            function openStudio(key) {
+                loadSite(key);
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                threePaused = true;
+            }
+            function closeStudio() {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+                threePaused = false;
+            }
+
+            document.querySelectorAll('[data-launch]').forEach(el => {
+                el.addEventListener('click', () => openStudio(el.dataset.launch));
+            });
+            document.querySelectorAll('.sw-btn').forEach(b => b.addEventListener('click', () => loadSite(b.dataset.sw)));
+            document.getElementById('btn-close-studio').addEventListener('click', closeStudio);
+            document.querySelectorAll('.vp-btn').forEach(b => b.addEventListener('click', () => {
+                document.querySelectorAll('.vp-btn').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                stage.classList.toggle('mobile-vp', b.dataset.vp === 'mobile');
+            }));
+            window.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeStudio(); });
+
+            window.onload = function () {
+                moveNavSlider(navLinks[0]);
+                initStage();
+            };
+        })();
+    </script>
+</body>
+</html>
